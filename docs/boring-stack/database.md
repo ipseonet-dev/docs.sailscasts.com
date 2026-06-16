@@ -33,6 +33,14 @@ During development, The Boring JavaScript Stack utilizes the [Sails Disk](https:
 Learn more about [Sails Disk](https://sailsjs.com/documentation/concepts/extending-sails/adapters/available-adapters#?sailsdisk) on the Sails docs.
 :::
 
+**Info**
+The sounding package (listed in devDependencies) is auto-discovered by Sails as a hook because its package.json declares "sails": { "isHook": true }. That means it activates on every sails.load/sails.lift — npm run dev, npm start, tests, all of it — not just when its test helpers are actually invoked.  
+By default, sounding's datastore.mode is 'managed', which makes it silently overwrite sails.config.datastores.default with a throwaway per-worker sails-sqlite file under .tmp/db/ — disabling the Postgres adapter/url from config/datastores.js before sails-hook-orm ever read it. 
+
+::: info
+Learn more about [sounding.js](https://docs.sailscasts.com/sounding/configuration#config-sounding-js) on the Sails docs.
+:::
+
 ## Setting up a database
 
 To set up a database, you can choose the adapter for your chosen database and follow the setup steps.
